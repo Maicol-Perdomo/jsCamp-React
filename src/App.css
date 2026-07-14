@@ -1,0 +1,177 @@
+.jobs-listing {
+    width: 100%;
+    max-width: 56rem;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+  
+    /* Encabezado de resultados (título + contador opcional) */
+    .results-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+  
+      h2 {
+        font-size: 1.25rem;
+        color: var(--text-primary);
+      }
+  
+      .results-count {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+    }
+  
+    /* Contenedor de lista (caja grande) */
+    .job-list {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 15px -3px var(--shadow);
+    }
+  
+    /* Card individual */
+    .job-card {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem;
+      border-top: 1px solid var(--border);
+  
+      &.is-hidden {
+        display: none;
+      }
+  
+      &:first-child {
+        border-top: none;
+      }
+  
+      .job-main {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+  
+        .job-title {
+          font-size: 1.05rem;
+          font-weight: 700;
+          color: var(--text-primary);
+        }
+  
+        .job-meta {
+          font-size: 0.9rem;
+          color: var(--text-secondary);
+        }
+  
+        .job-desc {
+          font-size: 0.9rem;
+          color: var(--text-muted);
+          max-width: 60ch;
+        }
+      }
+  
+      .job-actions {
+        flex-shrink: 0;
+  
+        .btn-apply {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0.55rem 1rem;
+          border-radius: 10px;
+          background: #2563eb;
+          color: white;
+          text-decoration: none;
+          font-weight: 700;
+          transition: transform 0.15s ease, filter 0.15s ease;
+  
+          &:hover,
+          &:focus {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+            outline: 2px solid white;
+            outline-offset: 2px;
+          }
+  
+          &:active {
+            transform: translateY(0);
+          }
+  
+          &.is-applied{
+            background: #4caf50;
+            pointer-events: none;
+          }
+        }
+      }
+    }
+
+    .loading-list {
+      pointer-events: none;
+    }
+
+    .job-card-skeleton {
+      min-height: 116px;
+
+      .job-main {
+        width: min(100%, 34rem);
+      }
+
+      .skeleton-line,
+      .skeleton-button {
+        display: block;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.08),
+          rgba(255, 255, 255, 0.18),
+          rgba(255, 255, 255, 0.08)
+        );
+        background-size: 220% 100%;
+        animation: loading-shimmer 1.15s ease-in-out infinite;
+      }
+
+      .skeleton-title {
+        width: min(70%, 22rem);
+        height: 1.15rem;
+      }
+
+      .skeleton-meta {
+        width: min(52%, 16rem);
+        height: 0.9rem;
+      }
+
+      .skeleton-desc {
+        width: min(88%, 32rem);
+        height: 0.9rem;
+      }
+
+      .skeleton-button {
+        width: 5.5rem;
+        height: 2.25rem;
+        border-radius: 10px;
+      }
+    }
+  }
+
+@keyframes loading-shimmer {
+  from {
+    background-position: 120% 0;
+  }
+
+  to {
+    background-position: -120% 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .jobs-listing {
+    .job-card-skeleton {
+      .skeleton-button {
+        width: 4.75rem;
+      }
+    }
+  }
+}
+  
