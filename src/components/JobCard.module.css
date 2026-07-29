@@ -1,0 +1,74 @@
+.card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.card:first-child {
+  border-top: none;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.meta {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.description {
+  max-width: 60ch;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.actions {
+  flex-shrink: 0;
+}
+
+.applyButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 10rem;
+  margin-bottom: 0.5rem;
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.applyButton:hover,
+.applyButton:focus {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.applyButton:active {
+  transform: translateY(0);
+}
+
+.isApplied {
+  background: #4caf50;
+  pointer-events: none;
+}
