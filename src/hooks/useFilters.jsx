@@ -1,4 +1,6 @@
 import { useEffect, useState, useMemo} from "react"
+import { useSearchParams } from "react-router";
+import { useRouter } from "./useRouter.jsx";
 
 const FILTERS_STORAGE_KEY = "jobFilters"
 
@@ -25,24 +27,7 @@ const getInitialFilters = () => {
 	}
 }
 
-const getFiltersFromUrl = () => {
-	const params = new URLSearchParams(window.location.search)
-	const hasUrlFilters =
-		params.has("text") ||
-		params.has("technology") ||
-		params.has("location") ||
-		params.has("experience")
 
-	if (!hasUrlFilters) return null
-
-	return {
-		...defaultFilters,
-		text: params.get("text") || "",
-		technology: params.get("technology") || "",
-		location: params.get("location") || "",
-		experience: params.get("experience") || "",
-	}
-}
 
 const getInitialPage = () => {
 	const params = new URLSearchParams(window.location.search)
@@ -50,13 +35,30 @@ const getInitialPage = () => {
 	return Number.isInteger(page) && page > 0 ? page : 1
 }
 
-const areFiltersEqual = (firstFilters, secondFilters) => {
-	return Object.keys(defaultFilters).every((key) => firstFilters[key] === secondFilters[key])
-}
-
 export function useFilters ({RESULTS_PER_PAGE = 5}) {
+	const { navigateTo } = useRouter()
+	const [searchParams, setSearchParams] = useSearchParams()
+
 	const [currentPage, setCurrentPage] = useState(getInitialPage)
-	const [filters, setFilters] = useState(() => getFiltersFromUrl() ?? getInitialFilters())
+	const [filters, setFilters] = useState(() => {
+		const hasUrlFilters =
+    searchParams.has("text") ||
+    searchParams.has("technology") ||
+    searchParams.has("location") ||
+    searchParams.has("experience")
+
+		if (!hasUrlFilters) {
+			return getInitialFilters()
+		}
+
+		return {
+			...defaultFilters,
+			text: searchParams.get("text") || "",
+			technology: searchParams.get("technology") || "",
+			location: searchParams.get("location") || "",
+			experience: searchParams.get("experience") || "",
+		}
+	})
 
 	const [jobs, setJobs] = useState([])
 	const [total, setTotal] = useState(0)
@@ -115,45 +117,39 @@ export function useFilters ({RESULTS_PER_PAGE = 5}) {
 	}, [filters, currentPage, RESULTS_PER_PAGE])
 
 	useEffect(() => {
-		const params = new URLSearchParams()
-		if(filters.text) params.append("text", filters.text)
-		if(filters.technology) params.append("technology", filters.technology)
-		if(filters.location) params.append("location", filters.location)
-		if(filters.experience) params.append("experience", filters.experience)
+		setSearchParams((params) => {
+			if(filters.text) params.set("text", filters.text)
+			if(filters.technology) params.set("technology", filters.technology)
+			if(filters.location) params.set("location", filters.location)
+			if(filters.experience) params.set("experience", filters.experience)
 
-		if(currentPage > 1) params.append("page", currentPage)
+			if(currentPage > 1) params.set("page", currentPage)
 
-		const queryParams = params.toString()
-		const newUrl = queryParams
-			? `${window.location.pathname}?${queryParams}`
-			: window.location.pathname
 
-		const currentUrl = `${window.location.pathname}${window.location.search}`
-		if (newUrl === currentUrl) return
+			return params
+		})
+	}, [filters, currentPage, setSearchParams, navigateTo])
 
-		window.history.replaceState({}, "", newUrl)
-	}, [filters, currentPage])
+	// useEffect(() => {
+	// 	const handleLocationChange = () => {
+	// 		const nextFilters = getFiltersFromUrl()
+	// 		const nextPage = getInitialPage()
 
-	useEffect(() => {
-		const handleLocationChange = () => {
-			const nextFilters = getFiltersFromUrl() ?? defaultFilters
-			const nextPage = getInitialPage()
+	// 		setFilters((currentFilters) => {
+	// 			return areFiltersEqual(currentFilters, nextFilters) ? currentFilters : nextFilters
+	// 		})
 
-			setFilters((currentFilters) => {
-				return areFiltersEqual(currentFilters, nextFilters) ? currentFilters : nextFilters
-			})
+	// 		setCurrentPage((currentPage) => {
+	// 			return currentPage === nextPage ? currentPage : nextPage
+	// 		})
+	// 	}
 
-			setCurrentPage((currentPage) => {
-				return currentPage === nextPage ? currentPage : nextPage
-			})
-		}
+	// 	window.addEventListener("popstate", handleLocationChange)
 
-		window.addEventListener("popstate", handleLocationChange)
-
-		return () => {
-			window.removeEventListener("popstate", handleLocationChange)
-		}
-	}, [])
+	// 	return () => {
+	// 		window.removeEventListener("popstate", handleLocationChange)
+	// 	}
+	// }, [])
 
 	const totalPages = total ? Math.ceil(total / RESULTS_PER_PAGE) : 0
 	
