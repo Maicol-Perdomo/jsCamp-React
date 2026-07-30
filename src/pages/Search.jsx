@@ -36,7 +36,7 @@ function JobsLoading() {
 	)
 }
 
-export function SearchPage() {
+export default function SearchPage() {
 
 	const {
 		currentPage,

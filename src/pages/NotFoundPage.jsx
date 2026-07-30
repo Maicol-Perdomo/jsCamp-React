@@ -1,6 +1,6 @@
 import { useRouter } from "../hooks/useRouter.jsx";
 
-export function NotFoundPage() {
+export default function NotFoundPage() {
 
   const {navigateTo} = useRouter()
   return (
