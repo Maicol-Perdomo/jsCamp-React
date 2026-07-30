@@ -125,7 +125,7 @@ nav {
     font-weight: 500;
 
     &:hover, &:focus {
-      color: var(--primary);
+      color: var(--primary-hover);
       outline: none;
     }
   }
@@ -147,11 +147,7 @@ header  div > a {
     background-color: var(--primary);
     color: var(--text-primary);
     outline: none;
-    transform: translateY(-1px);
-  }
-
-  &:active {
-    transform: translateY(0);
+    transform: translateY(-1px);  
   }
 }
 
@@ -472,4 +468,10 @@ footer {
     color: var(--text-muted);
     font-size: 0.875rem;
   }
+}
+
+.nav-link-active {
+  color: var(--primary-light);
+  font-weight: bold;
+  pointer-events: none; /* Desactiva el enlace activo */
 }
