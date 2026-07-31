@@ -72,35 +72,34 @@ export default function JobDetail() {
   }
 
   return (
-    <div  style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 1rem' }}>
-      <div className={styles.container}>
-        <nav className={styles.breadcrumb}>
-          <Link
-            to="/search"
-            className={styles.breadcrumbLink}
-          >
-            Empleos
-          </Link>
-          <span className={styles.breadcrumbSeparator}>/</span>
-          <span className={styles.breadcrumbCurrent}>{job.titulo}</span>
-        </nav> 
+    <div className={styles.container}>
+      <nav className={styles.breadcrumb}>
+        <Link
+          to="/search"
+          className={styles.breadcrumbLink}
+        >
+          Empleos
+        </Link>
+        <span className={styles.breadcrumbSeparator}>/</span>
+        <span className={styles.breadcrumbCurrent}>{job.titulo}</span>
+      </nav> 
+      <div className={styles.content}>
+        <header className={`${styles.header}`}>
+          <div className={styles.headerMeta}>
+            <h1 className={styles.title}>{job.titulo}</h1>
+            <p className={styles.meta}>{job.empresa} • {job.ubicacion}</p>
+          </div>
+
+          <button className={styles.applyButton}>
+            Aplicar ahora
+          </button>
+        </header>
+
+        <JobSection title="Descripción del trabajo" content={job.content.description} />
+        <JobSection title="Responsabilidades" content={job.content.responsibilities} />
+        <JobSection title="Requisitos" content={job.content.requirements} />
+        <JobSection title="Sobre Nosotros" content={job.content.about} />
       </div>
-
-      <header className={`${styles.header} ${styles.container}`}>
-        <div className={styles.headerMeta}>
-          <h1 className={styles.title}>{job.titulo}</h1>
-          <p className={styles.meta}>{job.empresa} • {job.ubicacion}</p>
-        </div>
-
-        <button className={styles.applyButton}>
-          Aplicar ahora
-        </button>
-      </header>
-
-      <JobSection title="Descripción del trabajo" content={job.content.description} />
-      <JobSection title="Responsabilidades" content={job.content.responsibilities} />
-      <JobSection title="Requisitos" content={job.content.requirements} />
-      <JobSection title="Sobre Nosotros" content={job.content.about} />
     </div>
   )
 }
