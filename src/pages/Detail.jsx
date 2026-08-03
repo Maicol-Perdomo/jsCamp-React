@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router";
+import { useContext } from "react";
+import { AuthContext } from "../context/AuthContext.jsx";
 import snarkdown from "snarkdown";
 
 import styles from "./Detail.module.css";
@@ -18,7 +20,37 @@ function JobSection({title, content}) {
   )
 }
 
-export default function JobDetail({ isLoggedIn }) {
+function DetailPageBreadcrumb({job}) {
+  return(  
+    <nav className={styles.breadcrumb}>
+      <Link
+        to="/search"
+        className={styles.breadcrumbLink}
+      >
+        Empleos
+      </Link>
+      <span className={styles.breadcrumbSeparator}>/</span>
+      <span className={styles.breadcrumbCurrent}>{job.titulo}</span>
+    </nav>
+  ) 
+}
+
+function DetailPageHeader({job}) {
+  const { isLoggedIn } = useContext(AuthContext);
+  return (
+    <header className={`${styles.header}`}>
+          <div className={styles.headerMeta}>
+            <h1 className={styles.title}>{job.titulo}</h1>
+            <p className={styles.meta}>{job.empresa} • {job.ubicacion}</p>
+          </div>
+
+          <button disabled={!isLoggedIn } className={styles.applyButton}>
+            {isLoggedIn ? "Aplicar ahora" : "Inicia sesión para aplicar"}
+          </button>
+        </header>
+  )
+}
+export default function JobDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -73,27 +105,9 @@ export default function JobDetail({ isLoggedIn }) {
 
   return (
     <div className={styles.container}>
-      <nav className={styles.breadcrumb}>
-        <Link
-          to="/search"
-          className={styles.breadcrumbLink}
-        >
-          Empleos
-        </Link>
-        <span className={styles.breadcrumbSeparator}>/</span>
-        <span className={styles.breadcrumbCurrent}>{job.titulo}</span>
-      </nav> 
+      <DetailPageBreadcrumb job={job} />
       <div className={styles.content}>
-        <header className={`${styles.header}`}>
-          <div className={styles.headerMeta}>
-            <h1 className={styles.title}>{job.titulo}</h1>
-            <p className={styles.meta}>{job.empresa} • {job.ubicacion}</p>
-          </div>
-
-          <button disabled={!isLoggedIn } className={styles.applyButton}>
-            {isLoggedIn ? "Aplicar ahora" : "Inicia sesión para aplicar"}
-          </button>
-        </header>
+        <DetailPageHeader job={job} />
 
         <JobSection title="Descripción del trabajo" content={job.content.description} />
         <JobSection title="Responsabilidades" content={job.content.responsibilities} />

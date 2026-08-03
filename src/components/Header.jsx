@@ -1,7 +1,23 @@
 import { NavLink } from "react-router";
+import { useContext } from "react";
+import { AuthContext } from "../context/AuthContext.jsx";
 import { Link } from "./Link";
 
-export function Header({ isLoggedIn, onLogin, onLogout }) {
+const HeaderUserButton = () => {
+	const { isLoggedIn, Login, Logout } = useContext(AuthContext);
+	return (
+		<>
+			{isLoggedIn ? (
+				<button onClick={Logout}>Cerrar sesión</button>
+			) : (
+				<button onClick={Login}>Iniciar sesión</button>
+			)}
+		</>
+	);
+};
+		
+export function Header() {
+
 	return (
 		<header>
 			<div className="header-left">
@@ -36,15 +52,11 @@ export function Header({ isLoggedIn, onLogin, onLogout }) {
 					</NavLink>
 				</nav>
 			</div>
-
 			<div>
 				<Link href="">Publicar un empleo</Link>
-				{isLoggedIn ? (
-					<button onClick={onLogout}>Cerrar sesión</button>
-				) : (
-					<button onClick={onLogin}>Iniciar sesión</button>
-				)}
+				<HeaderUserButton />
 			</div>
+			
 		</header>
 	);
 }
