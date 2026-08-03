@@ -1,7 +1,7 @@
 import { NavLink } from "react-router";
 import { Link } from "./Link";
 
-export function Header() {
+export function Header({ isLoggedIn, onLogin, onLogout }) {
 	return (
 		<header>
 			<div className="header-left">
@@ -39,7 +39,11 @@ export function Header() {
 
 			<div>
 				<Link href="">Publicar un empleo</Link>
-				<Link href="">Iniciar sesión</Link>
+				{isLoggedIn ? (
+					<button onClick={onLogout}>Cerrar sesión</button>
+				) : (
+					<button onClick={onLogin}>Iniciar sesión</button>
+				)}
 			</div>
 		</header>
 	);

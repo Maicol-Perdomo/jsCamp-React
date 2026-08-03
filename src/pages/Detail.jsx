@@ -18,7 +18,7 @@ function JobSection({title, content}) {
   )
 }
 
-export default function JobDetail() {
+export default function JobDetail({ isLoggedIn }) {
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -90,8 +90,8 @@ export default function JobDetail() {
             <p className={styles.meta}>{job.empresa} • {job.ubicacion}</p>
           </div>
 
-          <button className={styles.applyButton}>
-            Aplicar ahora
+          <button disabled={!isLoggedIn } className={styles.applyButton}>
+            {isLoggedIn ? "Aplicar ahora" : "Inicia sesión para aplicar"}
           </button>
         </header>
 
