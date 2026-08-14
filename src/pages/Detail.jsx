@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router";
-import { useContext } from "react";
-import { AuthContext } from "../context/AuthContext.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 import snarkdown from "snarkdown";
 
 import styles from "./Detail.module.css";
@@ -36,7 +35,7 @@ function DetailPageBreadcrumb({job}) {
 }
 
 function DetailPageHeader({job}) {
-  const { isLoggedIn } = useContext(AuthContext);
+  const { isLoggedIn } = useAuth();
   return (
     <header className={`${styles.header}`}>
           <div className={styles.headerMeta}>

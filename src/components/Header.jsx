@@ -1,10 +1,9 @@
 import { NavLink } from "react-router";
-import { useContext } from "react";
-import { AuthContext } from "../context/AuthContext.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 import { Link } from "./Link";
 
 const HeaderUserButton = () => {
-	const { isLoggedIn, Login, Logout } = useContext(AuthContext);
+	const { isLoggedIn, Login, Logout } = useAuth();
 	return (
 		<>
 			{isLoggedIn ? (
